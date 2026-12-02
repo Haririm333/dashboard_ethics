@@ -1,0 +1,534 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: Calibri, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.serif-heading {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input {
+  font-family: Calibri, Arial, sans-serif;
+  font-weight: 400;
+  color: #000000;
+  background-color: #ffffff;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+/* Main page container */
+.dashboard-root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+  background-color: #ffffff;
+}
+
+/* Sticky top global controls */
+.sticky-controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #ffffff;
+  padding: 8px 0 12px;
+  margin-bottom: 12px;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.toggle-label input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #000000;
+  cursor: pointer;
+}
+
+/* Outlined Box primitive - 1.25px solid black, white fill, <=2px radius */
+.outlined-box {
+  background-color: #ffffff;
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+  padding: 16px;
+}
+
+.outlined-box--highlighted {
+  outline: 3px solid #000000;
+  outline-offset: 3px;
+}
+
+.section-block {
+  margin-top: 24px;
+}
+
+.section-heading {
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1.25px solid #000000;
+}
+
+/* Header */
+.dashboard-header {
+  margin-bottom: 16px;
+}
+
+.dashboard-subtitle {
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Derived values note box */
+.derived-note-box {
+  margin-bottom: 16px;
+}
+
+.derived-note-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.derived-note-list li {
+  margin-bottom: 4px;
+}
+
+/* Grids */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kpi-value {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  margin-bottom: 4px;
+}
+
+.kpi-meta {
+  font-size: 0.8125rem;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.four-col-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* ChartBox */
+.chart-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.chart-takeaway {
+  font-weight: 700;
+  margin-top: 6px;
+  margin-bottom: 10px;
+  font-size: 0.9375rem;
+}
+
+.chart-canvas-wrap {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+.chart-center-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.chart-center-num {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.chart-center-caption {
+  font-size: 0.8125rem;
+}
+
+.chart-note {
+  font-size: 0.875rem;
+  margin-top: 8px;
+}
+
+.chart-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1.25px solid #000000;
+}
+
+.chart-source {
+  font-size: 0.8125rem;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-outline--active {
+  outline: 2px solid #000000;
+  outline-offset: -3px;
+}
+
+/* Data table inside View data */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 10px;
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  border-bottom: 1.25px solid #000000;
+  padding: 6px 8px;
+  text-align: left;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+th {
+  font-weight: 700;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Monochrome tooltip */
+.mono-tooltip {
+  background-color: #ffffff;
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+  padding: 6px 10px;
+  font-size: 0.8125rem;
+  color: #000000;
+}
+
+.mono-tooltip-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* Legend row (inline black/grey/pattern swatches) */
+.legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* What-if slider */
+.slider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.range-input {
+  flex: 1 1 200px;
+  accent-color: #000000;
+  cursor: pointer;
+}
+
+.whatif-result {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal Minamata timeline */
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.timeline-node {
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+  padding: 10px;
+  background-color: #ffffff;
+}
+
+.timeline-year {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.callout-strip {
+  display: inline-block;
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Interactive decision flow & principle boxes */
+.step-button {
+  width: 100%;
+  text-align: left;
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.step-button--expanded {
+  border-width: 2px;
+}
+
+.principle-button {
+  width: 100%;
+  text-align: left;
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.status-tag-outline {
+  display: inline-block;
+  border: 1.25px solid #000000;
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.footer-sources-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.footer-sources-list li {
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+}
+
+/* Responsive breakpoint for mobile 390px and tablets */
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .four-col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timeline-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-root {
+    padding: 12px;
+  }
+
+  .kpi-grid,
+  .two-col-grid,
+  .three-col-grid,
+  .four-col-grid,
+  .timeline-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Print stylesheet: clean PDF with one chart per box and no page-break inside a box */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+  }
+
+  .sticky-controls {
+    position: static !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .dashboard-root {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .two-col-grid,
+  .four-col-grid,
+  .three-col-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  .outlined-box,
+  .chart-box,
+  .timeline-node {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    border-color: #000000 !important;
+    background-color: #ffffff !important;
+  }
+
+  svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
