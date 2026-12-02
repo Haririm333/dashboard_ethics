@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 .vercel
+test-results
+playwright-report
+.playwright-screenshots
 
 # Editor directories and files
 .vscode/*
@@ -25,3 +28,11 @@ dist-ssr
 *.sw?
 
 .vercel
+test-results
+playwright-report
+.playwright-screenshots
+
+.vercel
+test-results
+playwright-report
+.playwright-screenshots

@@ -1,0 +1,38 @@
+.container {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+}
+
+@media (min-width: 769px) {
+  .container {
+    bottom: 20px;
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  font-size: 0.8125rem;
+}
+
+.toastSuccess {
+  border-left-color: var(--color-teal);
+}
+
+.toastWarning {
+  border-left-color: var(--color-waste);
+}
